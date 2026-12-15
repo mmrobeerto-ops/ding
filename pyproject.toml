@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "ding"
+version = "0.3.0"
+description = "Optimizador de mochila que demuestra cuando su respuesta es la mejor posible (núcleo en Rust)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+authors = [{ name = "Mario Roberto" }]
+license = { text = "MIT" }
+keywords = ["mochila", "knapsack", "optimización", "optimization", "branch-and-bound", "programación dinámica", "rust"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Natural Language :: Spanish",
+]
+
+[project.optional-dependencies]
+pruebas = ["pytest"]
+
+[tool.maturin]
+python-source = "."
+module-name = "ding._nucleo"
+features = ["pyo3/extension-module"]
