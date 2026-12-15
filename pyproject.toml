@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "ding"
-version = "0.3.0"
+version = "0.3.1"
 description = "Optimizador de mochila que demuestra cuando su respuesta es la mejor posible (núcleo en Rust)"
 readme = "README.md"
 requires-python = ">=3.9"

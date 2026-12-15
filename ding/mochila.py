@@ -51,11 +51,14 @@ class Resultado:
                 f"{estado} | {self.segundos:.2f} s")
 
 
-def resolver(pesos, valores, capacidad, limite_nodos=None, usar_onda=True, motor="auto"):
+def resolver(pesos, valores, capacidad, limite_nodos=None, usar_onda=True, motor="auto", limite_estados=3_000_000):
     """Resuelve una mochila 0-1: elegir objetos que quepan en `capacidad` con el mayor valor.
 
     pesos, valores: enteros positivos. capacidad: entero.
     motor: "auto" (Rust si está disponible), "rust" o "python".
+    limite_nodos: caminos máximos de la búsqueda estoica (None = valor por defecto del motor).
+    limite_estados: estados máximos de la programación dinámica en el nudo.
+    Con límites bajos la respuesta llega antes, pero es más probable que quede sin demostrar.
     """
     if motor not in ("auto", "rust", "python"):
         raise ValueError('motor debe ser "auto", "rust" o "python"')
@@ -136,7 +139,7 @@ def resolver(pesos, valores, capacidad, limite_nodos=None, usar_onda=True, motor
         if not fin:
             # Variable olvidada 3: programación dinámica con estados no dominados en el nudo
             piso = max(LB - base, val)
-            val2, ch2, fin2, pico = _nucleo.dp_nudo(pw_, pv_, R, piso, gv, 3_000_000, lam, w2)
+            val2, ch2, fin2, pico = _nucleo.dp_nudo(pw_, pv_, R, piso, gv, limite_estados, lam, w2)
             if ch2 is not None and val2 > piso:
                 val, ch = val2, [nudo[t] for t in ch2]
             fin = fin2

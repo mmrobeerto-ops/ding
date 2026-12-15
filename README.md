@@ -77,6 +77,18 @@ Las 81 demostraciones de Ding ocurrieron en menos de 10 segundos. Cuando dos sol
 
 ## Verificación
 
+Para comprobarlo tú mismo en tu computadora:
+
+```bash
+pip install ortools highspy          # opcional, para la comparación
+python benchmarks/comprobar.py       # rápido (~2-4 min)
+python benchmarks/comprobar.py --completo
+python benchmarks/comprobar.py --sin-competencia --csv ejemplos/campanas.csv --capacidad 18000
+```
+
+El script compara cada respuesta contra la programación dinámica exacta, enfrenta a Ding con OR-Tools, CP-SAT y HiGHS, y puede verificar tus propios datos (columnas `peso,valor`).
+
+
 - 170 resoluciones comparadas contra programación dinámica exacta, en las 7 clases y con ambos motores: **0 errores**. Cada "óptimo demostrado" coincidió con el óptimo real.
 - La suite de pruebas (`pytest`) repite esa verificación, compara Rust contra Python y prueba el filtro de escalas y el máximo común divisor.
 

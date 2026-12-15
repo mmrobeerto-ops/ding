@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.3.1
+- Nuevo parámetro `limite_estados` en `resolver()` para acotar la programación dinámica del nudo; permite respuestas rápidas con tiempo controlado (lo usa el servicio web).
+- `benchmarks/comprobar.py`: verificación de eficacia en un solo comando (contra programación dinámica exacta, contra OR-Tools/CP-SAT/HiGHS y con tus propios datos).
+
 ## 0.3.0
 **Nuevo nombre:** el proyecto se llamaba `razonador`; ahora es **Ding** (`pip install ding`, `from ding import resolver`).
 
